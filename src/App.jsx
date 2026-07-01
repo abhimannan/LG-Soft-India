@@ -1,18 +1,38 @@
 import './App.css';
-import Login from './Login';
 import Todo from "./components/Todo";
-import {Provider} from "react-redux";
-import { store } from './app/store';
+import Employee from "./components/Employee";
+import EmployeeList from "./components/EmployeeList";
+import Login from './components/Login';
+import {BrowserRouter,Routes,Route} from "react-router-dom";
+// import { createBrowserRouter,RouterProvider } from 'react-router-dom';
 
+// let router = createBrowserRouter([
+//    {
+//       path="/login",
+//       element=<Login />
+//    },
+//    {
+//       path="/employee",
+//       element=<Employee />
+//    },
+//    {
+//       path="/employeelist",
+//       element=<EmployeeList />
+//    },
+// ])
 
 function App() {
 
   return (
    <>
-      <Provider store={store}> {/* it provide the store to all the components(Global data sharing) */}
-         <Todo />
-         {/* <Abc></Abc> */}
-      </Provider>
+      <BrowserRouter>
+         <Routes>
+               <Route path="/login" element={<Login />} />
+               <Route path="/employee" element={<Employee />} />
+               <Route path="/employeelist" element={<EmployeeList />} />
+               <Route path="/todo" element={<Todo />} />
+         </Routes>
+      </BrowserRouter>
    </>
   )
 }

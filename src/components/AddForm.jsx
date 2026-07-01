@@ -3,16 +3,20 @@ import { useDispatch } from "react-redux";
 import {addTask} from "../features/TodosSlice/Todo";
  
 function AddForm() {
-    let [task,newTask] = useState("");
+    let [task,setTask] = useState("");
     let dispatch = useDispatch();
 
     let handleChange = (e)=> {
-        newTask(e.target.value);
+        setTask(e.target.value);
     }
+
     let handleSubmit = (e)=> {
         e.preventDefault();
         console.log(task);
+        // dispatch(action()) : trigger the action
         dispatch(addTask(task));// dispatch() takes an action and the actions takes the value(task)
+        // console.log("exceguting");
+        setTask("");
     }
     return(
         <>

@@ -10,7 +10,7 @@ const initialState = {
 };
 
 export const todoSlice = createSlice({
-    name : "TodosSlice",
+    name : "todo",
     initialState,
     reducers : { // state => todos is stored
          addTask : (state,action)=> {
@@ -25,7 +25,6 @@ export const todoSlice = createSlice({
          deleteTodo : (state,action)=> {
             // action.payload
             state.todos = state.todos.filter((todo)=> todo.id !== action.payload);
-
          },
          // to make the task as done marked
          markAsDone : (state,action)=> {
